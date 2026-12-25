@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahro's English Academy — General English &amp; Multilevel</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            roseDust: '#C99A96',
+            creamWarm: '#EFE7DC',
+            terracotta: '#A84A3A',
+            mustard: '#C39B4B',
+            charcoal: '#222428',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #EFE7DC;
+      color: #222428;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Soft notebook paper grid texture for editorial sections */
+    .notebook-bg {
+      background-image: linear-gradient(to bottom, rgba(34, 36, 40, 0.045) 1px, transparent 1px);
+      background-size: 100% 30px;
+    }
+
+    .editorial-frame {
+      border: 1.5px solid rgba(34, 36, 40, 0.14);
+      box-shadow: 0 12px 30px -12px rgba(34, 36, 40, 0.1);
+    }
+
+    .card-34 {
+      aspect-ratio: 3 / 4;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-34:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 36px -14px rgba(34, 36, 40, 0.2);
+    }
+
+    .botanical-svg {
+      pointer-events: none;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      background-color: rgba(34, 36, 40, 0.55);
+    }
+
+    .lang-btn {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn.active {
+      background-color: #A84A3A;
+      color: #EFE7DC;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-creamWarm">
+
+  <!-- 1. HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-creamWarm/95 backdrop-blur border-b border-charcoal/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Inline SVG + Wordmark) -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
+        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Zahro's English Academy logotipi">
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="#EFE7DC" stroke="#A84A3A" stroke-width="2.5"/>
+          <rect x="8" y="8" width="48" height="48" rx="10" stroke="#C39B4B" stroke-width="1.25" stroke-dasharray="3 2"/>
+          <path d="M18 42C23 40 28 41 32 44C36 41 41 40 46 42V22C41 20 36 21 32 24C28 21 23 20 18 22V42Z" fill="#C99A96" fill-opacity="0.35" stroke="#222428" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 24V44" stroke="#222428" stroke-width="2"/>
+          <path d="M44 12L33 31L36 33L48 16L44 12Z" fill="#A84A3A"/>
+          <path d="M33 31L31 36L36 33" fill="#C39B4B"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-heading font-extrabold text-sm sm:text-base lg:text-lg text-charcoal tracking-tight">Zahro's English Academy</span>
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-i18n="brandTagline">General English &amp; Multilevel</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal/85">
+        <a href="#kurslar" class="hover:text-terracotta transition-colors" data-i18n="navCourses">Kurslar</a>
+        <a href="#tizim" class="hover:text-terracotta transition-colors" data-i18n="navMethodology">Afzalliklar</a>
+        <a href="#ustoz" class="hover:text-terracotta transition-colors" data-i18n="navTeacher">Ustoz</a>
+        <a href="#narxlar" class="hover:text-terracotta transition-colors" data-i18n="navPricing">Narxlar</a>
+        <a href="#faq" class="hover:text-terracotta transition-colors" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <!-- Language Switcher + CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- UZ | RU | EN Switcher -->
+        <div class="inline-flex items-center rounded-xl bg-roseDust/25 p-1 border border-charcoal/15" role="group" aria-label="Language switcher">
+          <button type="button" onclick="setLanguage('uz')" data-lang="uz" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-charcoal hover:text-terracotta">UZ</button>
+          <button type="button" onclick="setLanguage('ru')" data-lang="ru" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-charcoal hover:text-terracotta">RU</button>
+          <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-charcoal hover:text-terracotta">EN</button>
+        </div>
+
+        <button
+          type="button"
+          onclick="openEnrollModal('A1 — Beginner', 'Individual')"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta text-creamWarm hover:bg-charcoal transition-colors shadow-sm"
+          data-i18n="navEnroll"
+        >
+          Ro'yxatdan o'tish
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle menu"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-charcoal/20 text-charcoal hover:bg-roseDust/25 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-charcoal/10 bg-creamWarm px-4 py-4 space-y-2.5 text-sm font-medium">
+      <a href="#kurslar" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-terracotta" data-i18n="navCourses">Kurslar</a>
+      <a href="#tizim" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-terracotta" data-i18n="navMethodology">Afzalliklar</a>
+      <a href="#ustoz" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-terracotta" data-i18n="navTeacher">Ustoz</a>
+      <a href="#narxlar" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-terracotta" data-i18n="navPricing">Narxlar</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 text-charcoal hover:text-terracotta" data-i18n="navFaq">FAQ</a>
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); openEnrollModal('A1 — Beginner', 'Individual')"
+        class="w-full mt-2 py-3 rounded-xl bg-terracotta text-creamWarm font-semibold text-center"
+        data-i18n="navEnroll"
+      >
+        Ro'yxatdan o'tish
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION (16:9 Editorial Composition) -->
+    <section class="py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-3xl overflow-hidden editorial-frame bg-roseDust md:aspect-[16/9] min-h-[460px] flex items-center">
+          <!-- Decorative Study-Table SVG Illustration -->
+          <svg class="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="1600" height="900" fill="#C99A96"/>
+            <circle cx="1180" cy="450" r="335" fill="#EFE7DC" fill-opacity="0.34"/>
+            <circle cx="1180" cy="450" r="270" stroke="#A84A3A" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="8 8"/>
+            <path d="M980 120C1040 80 1120 110 1150 175C1080 190 1015 170 980 120Z" fill="#A84A3A" fill-opacity="0.78"/>
+            <path d="M1440 90C1490 140 1480 230 1420 275C1395 215 1405 145 1440 90Z" fill="#C39B4B" fill-opacity="0.82"/>
+            <path d="M1460 640C1535 670 1560 760 1515 830C1450 800 1430 720 1460 640Z" fill="#A84A3A" fill-opacity="0.75"/>
+            <path d="M930 740C990 710 1055 750 1065 820C1000 835 945 800 930 740Z" fill="#C39B4B" fill-opacity="0.8"/>
+            <g transform="translate(1030, 300) rotate(-10)">
+              <rect x="0" y="0" width="225" height="155" rx="12" fill="#EFE7DC" stroke="#222428" stroke-width="3"/>
+              <line x1="112" y1="0" x2="112" y2="155" stroke="#222428" stroke-width="2.5"/>
+              <line x1="28" y1="38" x2="86" y2="38" stroke="#A84A3A" stroke-width="4" stroke-linecap="round"/>
+              <line x1="28" y1="64" x2="92" y2="64" stroke="#222428" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+              <line x1="28" y1="90" x2="78" y2="90" stroke="#222428" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+              <line x1="134" y1="38" x2="192" y2="38" stroke="#C39B4B" stroke-width="4" stroke-linecap="round"/>
+              <line x1="134" y1="64" x2="196" y2="64" stroke="#222428" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+              <line x1="134" y1="90" x2="180" y2="90" stroke="#222428" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(1235, 495) rotate(14)">
+              <rect x="0" y="0" width="165" height="115" rx="12" fill="#C39B4B" stroke="#222428" stroke-width="3"/>
+              <rect x="18" y="20" width="129" height="75" rx="6" fill="#EFE7DC"/>
+              <line x1="34" y1="45" x2="118" y2="45" stroke="#222428" stroke-width="3" stroke-linecap="round"/>
+              <line x1="34" y1="68" x2="98" y2="68" stroke="#A84A3A" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <!-- Left Warm Cream Editorial Card -->
+          <div class="relative z-10 w-full md:w-[66%] lg:w-[58%] p-5 sm:p-8 lg:p-12">
+            <div class="bg-creamWarm rounded-2xl p-6 sm:p-9 border-2 border-terracotta/40 relative">
+              <span class="hidden sm:block absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-mustard"></span>
+              <span class="hidden sm:block absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-mustard"></span>
+              <span class="hidden sm:block absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-mustard"></span>
+              <span class="hidden sm:block absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-mustard"></span>
+
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-terracotta text-creamWarm" data-i18n="heroBadgeDiscount">
+                  10% chegirma
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-mustard/25 text-charcoal border border-mustard" data-i18n="heroBadgeFree">
+                  Birinchi dars tekin
+                </span>
+              </div>
+
+              <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-charcoal leading-[1.08] tracking-tight" data-i18n="heroTitle">
+                Zahro's English Academy
+              </h1>
+
+              <p class="mt-2.5 font-heading font-bold text-base sm:text-xl text-terracotta" data-i18n="heroSubTitle">
+                General English, Grammar + Vocabulary &amp; Multilevel
+              </p>
+
+              <p class="mt-3 text-sm sm:text-base text-charcoal/85 leading-relaxed max-w-xl" data-i18n="heroDesc">
+                Qat’iy reja va tizimli onlayn ta’lim — betartib yoki tasodifiy mavzularsiz. Moslashuvchan dars vaqtlari, bepul birinchi dars va 10% chegirma bilan.
+              </p>
+
+              <!-- Highlights Strip -->
+              <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="rounded-xl bg-roseDust/25 border border-charcoal/10 px-2.5 py-2 text-xs font-semibold text-charcoal" data-i18n="hlGroup">Maks. 3 o'quvchi</div>
+                <div class="rounded-xl bg-roseDust/25 border border-charcoal/10 px-2.5 py-2 text-xs font-semibold text-charcoal" data-i18n="hlDuration">1–1.5 soat dars</div>
+                <div class="rounded-xl bg-mustard/20 border border-mustard/40 px-2.5 py-2 text-xs font-semibold text-charcoal" data-i18n="hlFree">1-dars tekin</div>
+                <div class="rounded-xl bg-terracotta/15 border border-terracotta/30 px-2.5 py-2 text-xs font-semibold text-terracotta" data-i18n="hlDiscount">10% chegirma</div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onclick="openEnrollModal('A1 — Beginner', 'Individual')"
+                  class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-terracotta text-creamWarm hover:bg-charcoal transition-colors shadow-md"
+                  data-i18n="heroCtaPrimary"
+                >
+                  Kursga yozilish
+                </button>
+                <a
+                  href="#kurslar"
+                  class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold bg-creamWarm text-charcoal border-2 border-charcoal/25 hover:border-terracotta hover:text-terracotta transition-colors"
+                  data-i18n="heroCtaSecondary"
+                >
+                  Kurslarni ko'rish
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SYSTEMATIC APPROACH BANNER -->
+    <section id="tizim" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto rounded-3xl bg-creamWarm notebook-bg border-2 border-charcoal/15 p-6 sm:p-10 editorial-frame">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-roseDust/35 text-terracotta" data-i18n="sysEyebrow">
+              Tizimli yondashuv
+            </span>
+            <h2 class="mt-3 font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-charcoal leading-tight" data-i18n="sysTitle">
+              Betartib bilimlar emas — aniq reja va bosqichma-bosqich o'sish
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-charcoal/85 leading-relaxed" data-i18n="sysDesc">
+              Darslar qat’iy va tizimlashgan dastur asosida olib boriladi — to‘g‘ri kelgan joyidan tasodifiy (random) mavzular o‘rgatilmaydi. O‘quvchi bitta darajani to‘liq o‘zlashtirmasdan keyingi bosqichga o‘tmaydi.
+            </p>
+          </div>
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-2xl bg-roseDust/25 border border-charcoal/10 p-4 sm:p-5">
+              <h3 class="font-heading font-bold text-base text-charcoal" data-i18n="sysCard1Title">Talabchan ustoz &amp; nazorat</h3>
+              <p class="mt-1 text-sm text-charcoal/80 leading-relaxed" data-i18n="sysCard1Desc">
+                O‘qituvchi talabchan: uy vazifalari muntazam tekshiriladi va natija qat’iy kuzatib boriladi.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-mustard/20 border border-mustard/40 p-4 sm:p-5">
+              <h3 class="font-heading font-bold text-base text-charcoal" data-i18n="sysCard2Title">Sodda va tushunarli izoh</h3>
+              <p class="mt-1 text-sm text-charcoal/80 leading-relaxed" data-i18n="sysCard2Desc">
+                Murakkab qoidalar ham juda osonlashtirilib, amaliy misollar bilan tushuntiriladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COURSES GRID (3:4 Editorial Cards) -->
+    <section id="kurslar" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="coursesEyebrow">Kurslar katalogi</p>
+            <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-charcoal" data-i18n="coursesTitle">
+              Darajalar va maxsus kurslar
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-charcoal/80 max-w-xl" data-i18n="coursesSubtitle">
+            Darajalar o‘quvchining o‘zlashtirish tezligiga qarab olib boriladi. Qabul imtihon asosida amalga oshiriladi.
+          </p>
+        </div>
+
+        <!-- 4 General English Level Cards (3:4 Aspect Ratio) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- A1 -->
+          <article class="card-34 rounded-2xl bg-roseDust p-4 flex flex-col justify-between editorial-frame">
+            <svg class="botanical-svg absolute inset-0 w-full h-full opacity-35" viewBox="0 0 300 400" fill="none" aria-hidden="true">
+              <circle cx="40" cy="45" r="38" fill="#A84A3A"/>
+              <circle cx="265" cy="355" r="46" fill="#C39B4B"/>
+            </svg>
+            <div class="relative z-10 h-full rounded-xl bg-creamWarm border-2 border-terracotta/50 p-5 flex flex-col justify-between text-center">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                <span data-i18n="a1Duration">Min. 2 oy</span>
+                <span data-i18n="badgeExam">Imtihon</span>
+              </div>
+              <div class="my-auto py-4">
+                <div class="font-heading font-extrabold text-6xl text-charcoal tracking-tight">A1</div>
+                <div class="mt-2 font-heading font-bold text-base uppercase tracking-widest text-terracotta" data-i18n="a1Name">Beginner</div>
+                <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed" data-i18n="a1Desc">
+                  Alifbo, asosiy lug‘at, sodda gap tuzish va ilk muloqot poydevori.
+                </p>
+              </div>
+              <button type="button" onclick="openEnrollModal('A1 — Beginner', 'Individual')" class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-charcoal text-creamWarm hover:bg-terracotta transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </article>
+
+          <!-- A2 -->
+          <article class="card-34 rounded-2xl bg-creamWarm p-4 flex flex-col justify-between editorial-frame">
+            <svg class="botanical-svg absolute inset-0 w-full h-full opacity-30" viewBox="0 0 300 400" fill="none" aria-hidden="true">
+              <circle cx="260" cy="50" r="42" fill="#C39B4B"/>
+              <circle cx="38" cy="355" r="42" fill="#C99A96"/>
+            </svg>
+            <div class="relative z-10 h-full rounded-xl bg-roseDust/35 border-2 border-mustard p-5 flex flex-col justify-between text-center">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-charcoal">
+                <span data-i18n="a2Duration">Min. 2 oy</span>
+                <span data-i18n="badgeExam">Imtihon</span>
+              </div>
+              <div class="my-auto py-4 bg-creamWarm/90 rounded-xl px-3 py-5 border border-charcoal/15">
+                <div class="font-heading font-extrabold text-6xl text-charcoal tracking-tight">A2</div>
+                <div class="mt-2 font-heading font-bold text-base uppercase tracking-widest text-terracotta" data-i18n="a2Name">Elementary</div>
+                <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed" data-i18n="a2Desc">
+                  Kundalik mavzularda muloqot, asosiy zamonlar va matn tushunish.
+                </p>
+              </div>
+              <button type="button" onclick="openEnrollModal('A2 — Elementary', 'Individual')" class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-terracotta text-creamWarm hover:bg-charcoal transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </article>
+
+          <!-- B1 (Pre-Intermediate — MIN 3 MONTHS HIGHLIGHTED) -->
+          <article class="card-34 rounded-2xl bg-terracotta p-4 flex flex-col justify-between editorial-frame ring-2 ring-mustard ring-offset-2 ring-offset-creamWarm">
+            <svg class="botanical-svg absolute inset-0 w-full h-full opacity-30" viewBox="0 0 300 400" fill="none" aria-hidden="true">
+              <circle cx="35" cy="40" r="40" fill="#EFE7DC"/>
+              <circle cx="268" cy="360" r="44" fill="#C39B4B"/>
+            </svg>
+            <div class="relative z-10 h-full rounded-xl bg-creamWarm border-2 border-mustard p-5 flex flex-col justify-between text-center">
+              <div class="flex items-center justify-between gap-1 text-[11px] font-bold uppercase tracking-wider">
+                <span class="px-2 py-0.5 rounded-full bg-terracotta text-creamWarm" data-i18n="b1Duration">Min. 3 oy</span>
+                <span class="text-terracotta" data-i18n="badgeExam">Imtihon</span>
+              </div>
+              <div class="my-auto py-4">
+                <div class="font-heading font-extrabold text-6xl text-charcoal tracking-tight">B1</div>
+                <div class="mt-2 font-heading font-bold text-sm uppercase tracking-wider text-terracotta" data-i18n="b1Name">Pre-Intermediate</div>
+                <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed" data-i18n="b1Desc">
+                  Mustahkam grammatika va so‘zlashuv ko‘nikmalari. Minimal davomiyligi — 3 oy.
+                </p>
+              </div>
+              <button type="button" onclick="openEnrollModal('B1 — Pre-Intermediate', 'Individual')" class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-charcoal text-creamWarm hover:bg-terracotta transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </article>
+
+          <!-- B2 -->
+          <article class="card-34 rounded-2xl bg-mustard p-4 flex flex-col justify-between editorial-frame">
+            <svg class="botanical-svg absolute inset-0 w-full h-full opacity-30" viewBox="0 0 300 400" fill="none" aria-hidden="true">
+              <circle cx="265" cy="45" r="40" fill="#EFE7DC"/>
+              <circle cx="40" cy="355" r="44" fill="#A84A3A"/>
+            </svg>
+            <div class="relative z-10 h-full rounded-xl bg-creamWarm border-2 border-charcoal/25 p-5 flex flex-col justify-between text-center">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                <span data-i18n="b2Duration">Min. 2 oy</span>
+                <span data-i18n="badgeExam">Imtihon</span>
+              </div>
+              <div class="my-auto py-4">
+                <div class="font-heading font-extrabold text-6xl text-charcoal tracking-tight">B2</div>
+                <div class="mt-2 font-heading font-bold text-sm uppercase tracking-wider text-terracotta" data-i18n="b2Name">Intermediate</div>
+                <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed" data-i18n="b2Desc">
+                  Erkin muloqot, boy lug‘at va murakkab matnlar bilan ishlash darajasi.
+                </p>
+              </div>
+              <button type="button" onclick="openEnrollModal('B2 — Intermediate', 'Individual')" class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-terracotta text-creamWarm hover:bg-charcoal transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2 Additional Special Tracks -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+          <div class="rounded-2xl bg-roseDust/30 border border-charcoal/15 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-creamWarm text-terracotta border border-terracotta/30" data-i18n="gvBadge">
+                Tizimli modul
+              </span>
+              <h3 class="mt-3 font-heading font-bold text-2xl text-charcoal" data-i18n="gvTitle">Grammar + Vocabulary</h3>
+              <p class="mt-2 text-sm sm:text-base text-charcoal/85 leading-relaxed" data-i18n="gvDesc">
+                Grammatika va so‘z boyligini betartib emas, yagona tizim asosida o‘rganish kursi. Har bir mavzu sodda va amaliy mashqlar bilan mustahkamlanadi.
+              </p>
+            </div>
+            <div class="mt-5">
+              <button type="button" onclick="openEnrollModal('Grammar + Vocabulary', 'Individual')" class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-creamWarm hover:bg-terracotta transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-mustard/20 border border-mustard/60 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-terracotta text-creamWarm" data-i18n="mlBadge">
+                Min. 1 oy
+              </span>
+              <h3 class="mt-3 font-heading font-bold text-2xl text-charcoal" data-i18n="mlTitle">Multilevel Exam Prep</h3>
+              <p class="mt-2 text-sm sm:text-base text-charcoal/85 leading-relaxed" data-i18n="mlDesc">
+                Kamida 1 oylik intensiv tayyorgarlik. Erishiladigan natija va daraja o‘quvchining hozirgi General English darajasiga bog‘liq.
+              </p>
+            </div>
+            <div class="mt-5">
+              <button type="button" onclick="openEnrollModal('Multilevel Exam Prep', 'Individual')" class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-terracotta text-creamWarm hover:bg-charcoal transition-colors" data-i18n="btnSelect">
+                Tanlash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Format & Rules Box -->
+        <div class="mt-8 rounded-2xl bg-creamWarm border-2 border-charcoal/15 p-6 sm:p-8 editorial-frame">
+          <h3 class="font-heading font-bold text-xl text-charcoal mb-4" data-i18n="rulesTitle">Qabul va dars formati</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-charcoal/85">
+            <div class="flex items-start gap-3">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+              <span data-i18n="rule1">Qabul imtihon / sinov asosida amalga oshiriladi.</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-mustard shrink-0"></span>
+              <span data-i18n="rule2">Formatlar: Individual (1-ga-1) yoki kichik guruh (maks. 3 o‘quvchi; 3 kishi yig‘ilmasa guruh darsi boshlanmaydi).</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1 w-2.5 h-2.5 rounded-full bg-charcoal shrink-0"></span>
+              <span data-i18n="rule3">Davomiyligi: 1 – 1.5 soat, dars vaqtlari o‘zaro kelishuv asosida moslashuvchan.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADVANTAGES OF ONLINE LEARNING -->
+    <section class="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-roseDust/25 border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="advEyebrow">Onlayn ta'lim</p>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-charcoal" data-i18n="advTitle">
+            Onlayn o‘qishning afzalliklari
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv1Title">To‘liq diqqat va fokus</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv1Desc">O‘zingizga qulay muhitda chalg‘ituvchi omillarsiz bor e’tiboringiz bilan darsga kirishasiz.</p>
+          </div>
+          <!-- 2 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-mustard/25 text-charcoal flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv2Title">Vaqt va mablag‘ tejaladi</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv2Desc">Yo‘lda, tirbandlikda vaqt va transport uchun ortiqcha pul sarflamaysiz.</p>
+          </div>
+          <!-- 3 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-roseDust/35 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv3Title">Moslashuvchan jadval</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv3Desc">Dars vaqtlarini kundalik tartibingizga qarab o‘zaro kelishib belgilaymiz.</p>
+          </div>
+          <!-- 4 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l2-3H5a2 2 0 01-2-2V7a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H9l-5 3z"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv4Title">Erkin muloqot va savollar</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv4Desc">Uyalmasdan erkin savol berish va nutqni mashq qilish uchun qulay muhit.</p>
+          </div>
+          <!-- 5 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-mustard/25 text-charcoal flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv5Title">Istalgan joydan qatnashish</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv5Desc">Uyda, ofisda yoki safarda bo‘lsangiz ham internet orqali darslar to‘xtab qolmaydi.</p>
+          </div>
+          <!-- 6 -->
+          <div class="rounded-2xl bg-creamWarm p-6 editorial-frame">
+            <div class="w-10 h-10 rounded-xl bg-roseDust/35 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-charcoal" data-i18n="adv6Title">Barcha materiallar bir joyda</h3>
+            <p class="mt-2 text-sm text-charcoal/80 leading-relaxed" data-i18n="adv6Desc">Tizimli konspektlar, uy vazifalari va qo‘llanmalar doimiy saqlanib qoladi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEACHER PROFILE SECTION -->
+    <section id="ustoz" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-roseDust p-6 sm:p-8 editorial-frame">
+            <div class="rounded-2xl bg-creamWarm p-6 border border-charcoal/15">
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta" data-i18n="teacherBadge">Akademiya asoschisi</span>
+              <h2 class="mt-2 font-heading font-extrabold text-3xl text-charcoal">Zahro Abdialimova</h2>
+              <p class="mt-1 text-sm font-medium text-charcoal/75" data-i18n="teacherRole">Ingliz tili ustozi &amp; mentor</p>
+              <div class="mt-6 grid grid-cols-2 gap-3 text-center">
+                <div class="rounded-xl bg-roseDust/30 p-3.5">
+                  <div class="font-heading font-extrabold text-2xl text-terracotta">C1</div>
+                  <div class="text-xs text-charcoal/80 mt-0.5" data-i18n="statCert">TI sertifikati</div>
+                </div>
+                <div class="rounded-xl bg-mustard/25 p-3.5">
+                  <div class="font-heading font-extrabold text-2xl text-charcoal">3+</div>
+                  <div class="text-xs text-charcoal/80 mt-0.5" data-i18n="statExp">Yillik tajriba</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="teacherEyebrow">Ta'lim va tajriba</p>
+          <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-charcoal" data-i18n="teacherHeading">
+            Akademik asos va natijaga yo'naltirilgan metodika
+          </h3>
+          <ul class="space-y-3 text-sm sm:text-base text-charcoal/85">
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+              <span data-i18n="teacherEdu1"><strong>Magistratura:</strong> O'zDJTUda ingliz tili yo'nalishi 2-bosqich talabasi.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-terracotta shrink-0"></span>
+              <span data-i18n="teacherEdu2"><strong>Bakalavr:</strong> O'zDJTU — Ingliz tili va adabiyoti o'qituvchisi mutaxassisligi.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-mustard shrink-0"></span>
+              <span data-i18n="teacherEdu3"><strong>Sertifikatlar:</strong> C1 darajali ingliz tili sertifikati hamda 1 oylik self-study bilan olingan Multilevel sertifikati.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-charcoal shrink-0"></span>
+              <span data-i18n="teacherEdu4"><strong>Uslub:</strong> Talabchan va yuqori standartli yondashuv, har bir o'quvchiga individual e'tibor, murakkab mavzularni sodda tushuntirish.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRICING, DISCOUNT & PAYMENT POLICY -->
+    <section id="narxlar" class="py-14 px-4 sm:px-6 lg:px-8 bg-charcoal text-creamWarm">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-8">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-mustard text-charcoal" data-i18n="priceEyebrow">
+            Narxlar va to'lov shartlari
+          </span>
+          <h2 class="mt-3 font-heading font-extrabold text-3xl sm:text-4xl" data-i18n="priceTitle">
+            Shaffof shartlar va maxsus chegirma
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-2xl bg-creamWarm/10 border border-creamWarm/15 p-6">
+            <div class="font-heading font-extrabold text-2xl text-roseDust" data-i18n="p1Label">BEPUL</div>
+            <h3 class="mt-2 font-heading font-bold text-lg" data-i18n="p1Title">Birinchi dars</h3>
+            <p class="mt-1.5 text-sm text-creamWarm/80" data-i18n="p1Desc">Tanishuv va darajangizni aniqlash uchun birinchi dars mutlaqo tekin.</p>
+          </div>
+
+          <div class="rounded-2xl bg-creamWarm/10 border border-creamWarm/15 p-6">
+            <div class="font-heading font-extrabold text-2xl text-mustard">10%</div>
+            <h3 class="mt-2 font-heading font-bold text-lg" data-i18n="p2Title">Chegirma</h3>
+            <p class="mt-1.5 text-sm text-creamWarm/80" data-i18n="p2Desc">Kurs to‘lovlariga 10% chegirma amal qiladi.</p>
+          </div>
+
+          <div class="rounded-2xl bg-creamWarm/10 border border-creamWarm/15 p-6">
+            <div class="font-heading font-extrabold text-2xl text-creamWarm" data-i18n="p3Label">2-DARSDAN</div>
+            <h3 class="mt-2 font-heading font-bold text-lg" data-i18n="p3Title">Avvaldan to'lov</h3>
+            <p class="mt-1.5 text-sm text-creamWarm/80" data-i18n="p3Desc">Rasmiy darslar (2-darsdan boshlab) avvaldan to‘lov qilingandan so‘ng boshlanadi.</p>
+          </div>
+
+          <div class="rounded-2xl bg-creamWarm text-charcoal p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg" data-i18n="p4Title">Aniq narxni bilish</h3>
+              <p class="mt-1.5 text-sm text-charcoal/80" data-i18n="p4Desc">Telegramda @Educator_Zahro ga yozing (avto-javob beruvchi bot tez orada ishga tushadi).</p>
+            </div>
+            <button type="button" onclick="openEnrollModal('A1–B2 (Narx so‘rovi)', 'Individual')" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold bg-terracotta text-creamWarm hover:bg-charcoal transition-colors" data-i18n="p4Btn">
+              Narx so'rash
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ ACCORDION -->
+    <section id="faq" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="faqEyebrow">Ko'p beriladigan savollar</p>
+          <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-charcoal" data-i18n="faqTitle">FAQ</h2>
+        </div>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-creamWarm border-t border-charcoal/15 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-heading font-extrabold text-lg text-charcoal">Zahro's English Academy</div>
+        <p class="text-xs text-charcoal/75 mt-1" data-i18n="footerCopy">
+          &copy; 2026 Zahro's English Academy — Zahro Abdialimova.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-sm font-medium">
+        <a href="https://t.me/Educator_Zahro" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-terracotta text-creamWarm hover:bg-charcoal transition-colors">
+          Telegram: @Educator_Zahro
+        </a>
+        <a href="https://t.me/Zahros_English" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-charcoal/20 text-charcoal hover:bg-roseDust/30 transition-colors">
+          @Zahros_English
+        </a>
+        <a href="https://www.instagram.com/zahros_english?avpt=bHpqejU4NG1ob3Fz" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-charcoal/20 text-charcoal hover:bg-roseDust/30 transition-colors">
+          Instagram
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE ENROLLMENT / INQUIRY MODAL -->
+  <div id="enrollModal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-lg rounded-3xl bg-creamWarm border-2 border-terracotta/40 p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeEnrollModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-roseDust/30 text-charcoal hover:bg-terracotta hover:text-creamWarm flex items-center justify-center font-bold transition-colors">✕</button>
+
+      <span class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta" data-i18n="modalEyebrow">Ro'yxatdan o'tish</span>
+      <h3 id="modalTitle" class="mt-1 font-heading font-extrabold text-2xl text-charcoal" data-i18n="modalTitle">Kursga yozilish va narx so'rash</h3>
+      <p class="mt-1 text-sm text-charcoal/75" data-i18n="modalDesc">Tezkor savol-javob yoki Telegram @Educator_Zahro ga tayyor xabar yuborish.</p>
+
+      <!-- Quick Q&A helper -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" onclick="showQuickAnswer('price')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-roseDust/30 hover:bg-terracotta hover:text-creamWarm transition-colors" data-i18n="qaPriceBtn">Narx &amp; 10%</button>
+        <button type="button" onclick="showQuickAnswer('group')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-roseDust/30 hover:bg-terracotta hover:text-creamWarm transition-colors" data-i18n="qaGroupBtn">Guruh (maks. 3)</button>
+        <button type="button" onclick="showQuickAnswer('payment')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-roseDust/30 hover:bg-terracotta hover:text-creamWarm transition-colors" data-i18n="qaPayBtn">To'lov tartibi</button>
+      </div>
+      <div id="quickAnswerBox" class="hidden mt-3 text-xs sm:text-sm bg-white border border-charcoal/15 rounded-xl p-3 text-charcoal/90"></div>
+
+      <form id="enrollForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/80 mb-1" data-i18n="formNameLabel">Ismingiz</label>
+          <input id="studentName" type="text" required placeholder="Aziza" class="w-full px-4 py-2.5 rounded-xl bg-white border border-charcoal/20 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="studentLevel" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/80 mb-1" data-i18n="formLevelLabel">Daraja / Kurs</label>
+            <select id="studentLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/20 text-sm focus:outline-none focus:border-terracotta">
+              <option value="A1 — Beginner">A1 — Beginner</option>
+              <option value="A2 — Elementary">A2 — Elementary</option>
+              <option value="B1 — Pre-Intermediate">B1 — Pre-Intermediate (min. 3m)</option>
+              <option value="B2 — Intermediate">B2 — Intermediate</option>
+              <option value="Grammar + Vocabulary">Grammar + Vocabulary</option>
+              <option value="Multilevel Exam Prep">Multilevel Exam Prep (min. 1m)</option>
+              <option value="A1–B2 (Narx so‘rovi)">General English / Price</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentFormat" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/80 mb-1" data-i18n="formFormatLabel">Format</label>
+            <select id="studentFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-charcoal/20 text-sm focus:outline-none focus:border-terracotta">
+              <option value="Individual">Individual</option>
+              <option value="Mini-Group (max 3)">Mini-Group (max 3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="copyFeedback" class="hidden text-xs font-medium text-terracotta bg-roseDust/25 px-3 py-2 rounded-lg" data-i18n="copySuccess">
+          Xabar nusxalandi! Endi Telegramda @Educator_Zahro ga yuboring.
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button type="submit" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold bg-terracotta text-creamWarm hover:bg-charcoal transition-colors" data-i18n="formSubmit">
+            Nusxalash &amp; Telegramga o'tish
+          </button>
+          <a href="https://t.me/Educator_Zahro" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl text-sm font-semibold border border-charcoal/25 text-charcoal hover:bg-roseDust/25 transition-colors text-center">
+            @Educator_Zahro
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Full 3-language dictionary (UZ default, RU, EN)
+    const i18n = {
+      uz: {
+        brandTagline: "General English & Multilevel",
+        navCourses: "Kurslar",
+        navMethodology: "Afzalliklar",
+        navTeacher: "Ustoz",
+        navPricing: "Narxlar",
+        navFaq: "FAQ",
+        navEnroll: "Ro'yxatdan o'tish",
+        heroBadgeDiscount: "10% chegirma",
+        heroBadgeFree: "Birinchi dars tekin",
+        heroTitle: "Zahro's English Academy",
+        heroSubTitle: "General English, Grammar + Vocabulary & Multilevel",
+        heroDesc: "Qat’iy reja va tizimli onlayn ta’lim — betartib yoki tasodifiy mavzularsiz. Moslashuvchan dars vaqtlari, bepul birinchi dars va 10% chegirma bilan.",
+        hlGroup: "Maks. 3 o'quvchi",
+        hlDuration: "1–1.5 soat dars",
+        hlFree: "1-dars tekin",
+        hlDiscount: "10% chegirma",
+        heroCtaPrimary: "Kursga yozilish",
+        heroCtaSecondary: "Kurslarni ko'rish",
+        sysEyebrow: "Tizimli yondashuv",
+        sysTitle: "Betartib bilimlar emas — aniq reja va bosqichma-bosqich o'sish",
+        sysDesc: "Darslar qat’iy va tizimlashgan dastur asosida olib boriladi — to‘g‘ri kelgan joyidan tasodifiy (random) mavzular o‘rgatilmaydi. O‘quvchi bitta darajani to‘liq o‘zlashtirmasdan keyingi bosqichga o‘tmaydi.",
+        sysCard1Title: "Talabchan ustoz & nazorat",
+        sysCard1Desc: "O‘qituvchi talabchan: uy vazifalari muntazam tekshiriladi va natija qat’iy kuzatib boriladi.",
+        sysCard2Title: "Sodda va tushunarli izoh",
+        sysCard2Desc: "Murakkab qoidalar ham juda osonlashtirilib, amaliy misollar bilan tushuntiriladi.",
+        coursesEyebrow: "Kurslar katalogi",
+        coursesTitle: "Darajalar va maxsus kurslar",
+        coursesSubtitle: "Darajalar o‘quvchining o‘zlashtirish tezligiga qarab olib boriladi. Qabul imtihon asosida amalga oshiriladi.",
+        badgeExam: "Imtihon",
+        btnSelect: "Tanlash",
+        a1Duration: "Min. 2 oy",
+        a1Name: "Beginner",
+        a1Desc: "Alifbo, asosiy lug‘at, sodda gap tuzish va ilk muloqot poydevori.",
+        a2Duration: "Min. 2 oy",
+        a2Name: "Elementary",
+        a2Desc: "Kundalik mavzularda muloqot, asosiy zamonlar va matn tushunish.",
+        b1Duration: "Min. 3 oy",
+        b1Name: "Pre-Intermediate",
+        b1Desc: "Mustahkam grammatika va so‘zlashuv ko‘nikmalari. Minimal davomiyligi — 3 oy.",
+        b2Duration: "Min. 2 oy",
+        b2Name: "Intermediate",
+        b2Desc: "Erkin muloqot, boy lug‘at va murakkab matnlar bilan ishlash darajasi.",
+        gvBadge: "Tizimli modul",
+        gvTitle: "Grammar + Vocabulary",
+        gvDesc: "Grammatika va so‘z boyligini betartib emas, yagona tizim asosida o‘rganish kursi. Har bir mavzu sodda va amaliy mashqlar bilan mustahkamlanadi.",
+        mlBadge: "Min. 1 oy",
+        mlTitle: "Multilevel Exam Prep",
+        mlDesc: "Kamida 1 oylik intensiv tayyorgarlik. Erishiladigan natija va daraja o‘quvchining hozirgi General English darajasiga bog‘liq.",
+        rulesTitle: "Qabul va dars formati",
+        rule1: "Qabul imtihon / sinov asosida amalga oshiriladi.",
+        rule2: "Formatlar: Individual (1-ga-1) yoki kichik guruh (maks. 3 o‘quvchi; 3 kishi yig‘ilmasa guruh darsi boshlanmaydi).",
+        rule3: "Davomiyligi: 1 – 1.5 soat, dars vaqtlari o‘zaro kelishuv asosida moslashuvchan.",
+        advEyebrow: "Onlayn ta'lim",
+        advTitle: "Onlayn o‘qishning afzalliklari",
+        adv1Title: "To‘liq diqqat va fokus",
+        adv1Desc: "O‘zingizga qulay muhitda chalg‘ituvchi omillarsiz bor e’tiboringiz bilan darsga kirishasiz.",
+        adv2Title: "Vaqt va mablag‘ tejaladi",
+        adv2Desc: "Yo‘lda, tirbandlikda vaqt va transport uchun ortiqcha pul sarflamaysiz.",
+        adv3Title: "Moslashuvchan jadval",
+        adv3Desc: "Dars vaqtlarini kundalik tartibingizga qarab o‘zaro kelishib belgilaymiz.",
+        adv4Title: "Erkin muloqot va savollar",
+        adv4Desc: "Uyalmasdan erkin savol berish va nutqni mashq qilish uchun qulay muhit.",
+        adv5Title: "Istalgan joydan qatnashish",
+        adv5Desc: "Uyda, ofisda yoki safarda bo‘lsangiz ham internet orqali darslar to‘xtab qolmaydi.",
+        adv6Title: "Barcha materiallar bir joyda",
+        adv6Desc: "Tizimli konspektlar, uy vazifalari va qo‘llanmalar doimiy saqlanib qoladi.",
+        teacherBadge: "Akademiya asoschisi",
+        teacherRole: "Ingliz tili ustozi & mentor",
+        statCert: "TI sertifikati",
+        statExp: "Yillik tajriba",
+        teacherEyebrow: "Ta'lim va tajriba",
+        teacherHeading: "Akademik asos va natijaga yo'naltirilgan metodika",
+        teacherEdu1: "<strong>Magistratura:</strong> O'zDJTUda ingliz tili yo'nalishi 2-bosqich talabasi.",
+        teacherEdu2: "<strong>Bakalavr:</strong> O'zDJTU — Ingliz tili va adabiyoti o'qituvchisi mutaxassisligi.",
+        teacherEdu3: "<strong>Sertifikatlar:</strong> C1 darajali ingliz tili sertifikati hamda 1 oylik self-study bilan olingan Multilevel sertifikati.",
+        teacherEdu4: "<strong>Uslub:</strong> Talabchan va yuqori standartli yondashuv, har bir o'quvchiga individual e'tibor, murakkab mavzularni sodda tushuntirish.",
+        priceEyebrow: "Narxlar va to'lov shartlari",
+        priceTitle: "Shaffof shartlar va maxsus chegirma",
+        p1Label: "BEPUL",
+        p1Title: "Birinchi dars",
+        p1Desc: "Tanishuv va darajangizni aniqlash uchun birinchi dars mutlaqo tekin.",
+        p2Title: "Chegirma",
+        p2Desc: "Kurs to‘lovlariga 10% chegirma amal qiladi.",
+        p3Label: "2-DARSDAN",
+        p3Title: "Avvaldan to'lov",
+        p3Desc: "Rasmiy darslar (2-darsdan boshlab) avvaldan to‘lov qilingandan so‘ng boshlanadi.",
+        p4Title: "Aniq narxni bilish",
+        p4Desc: "Telegramda @Educator_Zahro ga yozing (avto-javob beruvchi bot tez orada ishga tushadi).",
+        p4Btn: "Narx so'rash",
+        faqEyebrow: "Ko'p beriladigan savollar",
+        faqTitle: "FAQ",
+        footerCopy: "© 2026 Zahro's English Academy — Zahro Abdialimova.",
+        modalEyebrow: "Ro'yxatdan o'tish",
+        modalTitle: "Kursga yozilish va narx so'rash",
+        modalDesc: "Tezkor savol-javob yoki Telegram @Educator_Zahro ga tayyor xabar yuborish.",
+        qaPriceBtn: "Narx & 10%",
+        qaGroupBtn: "Guruh (maks. 3)",
+        qaPayBtn: "To'lov tartibi",
+        formNameLabel: "Ismingiz",
+        formLevelLabel: "Daraja / Kurs",
+        formFormatLabel: "Format",
+        copySuccess: "Xabar nusxalandi! Endi Telegramda @Educator_Zahro ga yuboring.",
+        formSubmit: "Nusxalash & Telegramga o'tish",
+        quickAnswers: {
+          price: "Aniq narxlar @Educator_Zahro ga yozganingizda beriladi. 1-dars tekin va 10% chegirma mavjud.",
+          group: "Guruhda maks. 3 o‘quvchi bo‘ladi. 3 nafar o‘quvchi yig‘ilmasa, guruh darsi boshlanmaydi.",
+          payment: "To‘lov avvaldan qilinadi, shundan so‘ng 2-darsdan rasmiy darslar boshlanadi."
+        },
+        faqs: [
+          { q: "Kurslarga qabul qanday bo'ladi?", a: "Qabul imtihon/sinov asosida amalga oshiriladi, shunda siz aniq o'z darajangizdan boshlaysiz." },
+          { q: "Guruhda necha kishi o'qiydi?", a: "Guruhda maksimum 3 ta o'quvchi bo'ladi. Agar 3 nafar o'quvchi yig'ilmasa, guruh darslari boshlanmaydi." },
+          { q: "Pre-Intermediate va Multilevel qancha davom etadi?", a: "Pre-Intermediate kamida 3 oy davom etadi. Multilevel tayyorgarligi kamida 1 oy bo'lib, olinadigan daraja General English darajangizga bog'liq." },
+          { q: "To'lov qachon qilinadi?", a: "Birinchi dars tekin. Rasmiy darslar (2-darsdan boshlab) avvaldan to'lov qilingandan keyin boshlanadi." },
+          { q: "Uy vazifalari va dars sifati qanday nazorat qilinadi?", a: "Ustoz talabchan: uy vazifalari muntazam tekshiriladi va o'quvchi bitta darajani to'liq o'zlashtirmay keyingisiga o'tmaydi." }
+        ]
+      },
+      ru: {
+        brandTagline: "Общий английский и Multilevel",
+        navCourses: "Курсы",
+        navMethodology: "Преимущества",
+        navTeacher: "Преподаватель",
+        navPricing: "Цены",
+        navFaq: "FAQ",
+        navEnroll: "Записаться",
+        heroBadgeDiscount: "Скидка 10%",
+        heroBadgeFree: "Первый урок бесплатно",
+        heroTitle: "Zahro's English Academy",
+        heroSubTitle: "General English, Grammar + Vocabulary и Multilevel",
+        heroDesc: "Системное онлайн-обучение по чёткому плану — без хаотичных и случайных тем. Гибкий график, бесплатный первый урок и скидка 10%.",
+        hlGroup: "Макс. 3 ученика",
+        hlDuration: "Урок 1–1.5 ч",
+        hlFree: "1-й урок бесплатно",
+        hlDiscount: "Скидка 10%",
+        heroCtaPrimary: "Записаться на курс",
+        heroCtaSecondary: "Смотреть курсы",
+        sysEyebrow: "Системный подход",
+        sysTitle: "Никаких случайных тем — чёткий план и поэтапный рост",
+        sysDesc: "Занятия проходят по строгой систематизированной программе — без хаотичного изучения случайных тем. Ученик не переходит на следующий уровень, пока полностью не освоит текущий.",
+        sysCard1Title: "Требовательный преподаватель",
+        sysCard1Desc: "Высокие стандарты: домашние задания регулярно проверяются, а прогресс внимательно отслеживается.",
+        sysCard2Title: "Простое и понятное объяснение",
+        sysCard2Desc: "Даже сложные правила разбираются очень доступно и закрепляются на практических примерах.",
+        coursesEyebrow: "Каталог курсов",
+        coursesTitle: "Уровни и специальные программы",
+        coursesSubtitle: "Темп прохождения зависит от усвоения материала. Зачисление проводится по результатам вступительного теста.",
+        badgeExam: "Экзамен",
+        btnSelect: "Выбрать",
+        a1Duration: "Мин. 2 мес.",
+        a1Name: "Beginner",
+        a1Desc: "Алфавит, базовая лексика, простые предложения и уверенный старт в общении.",
+        a2Duration: "Мин. 2 мес.",
+        a2Name: "Elementary",
+        a2Desc: "Повседневное общение, основные времена и понимание базовых текстов.",
+        b1Duration: "Мин. 3 мес.",
+        b1Name: "Pre-Intermediate",
+        b1Desc: "Укрепление грамматики и разговорной речи. Минимальная длительность — 3 месяца.",
+        b2Duration: "Мин. 2 мес.",
+        b2Name: "Intermediate",
+        b2Desc: "Свободное общение, расширенный словарный запас и работа со сложными текстами.",
+        gvBadge: "Системный модуль",
+        gvTitle: "Grammar + Vocabulary",
+        gvDesc: "Системное изучение грамматики и лексики без хаоса. Каждая тема закрепляется понятной практикой.",
+        mlBadge: "Мин. 1 мес.",
+        mlTitle: "Multilevel Exam Prep",
+        mlDesc: "Интенсивная подготовка минимум от 1 месяца. Целевой балл и уровень зависят от вашего уровня General English.",
+        rulesTitle: "Зачисление и формат занятий",
+        rule1: "Зачисление проводится на основе вступительного теста.",
+        rule2: "Форматы: Индивидуально (1-на-1) или мини-группа (макс. 3 ученика; если 3 человека не набираются, группа не запускается).",
+        rule3: "Длительность: 1 – 1.5 часа, график согласовывается гибко.",
+        advEyebrow: "Онлайн-обучение",
+        advTitle: "Преимущества онлайн-формата",
+        adv1Title: "Полный фокус на учёбе",
+        adv1Desc: "Вы занимаетесь в комфортной обстановке без лишних отвлекающих факторов.",
+        adv2Title: "Экономия времени и денег",
+        adv2Desc: "Никаких пробок, поездок и лишних расходов на транспорт.",
+        adv3Title: "Гибкий график",
+        adv3Desc: "Мы согласовываем время уроков так, чтобы оно подходило под ваш распорядок дня.",
+        adv4Title: "Свобода речи и вопросов",
+        adv4Desc: "Комфортная атмосфера, чтобы свободно задавать любые вопросы и практиковать speaking.",
+        adv5Title: "Из любой точки мира",
+        adv5Desc: "Уроки продолжаются без пауз дома, в офисе или в поездке.",
+        adv6Title: "Все материалы под рукой",
+        adv6Desc: "Структурированные конспекты, задания и ресурсы сохраняются в одном месте.",
+        teacherBadge: "Основатель академии",
+        teacherRole: "Преподаватель английского языка и ментор",
+        statCert: "Сертификат TI",
+        statExp: "Года опыта",
+        teacherEyebrow: "Образование и опыт",
+        teacherHeading: "Академическая база и методика на результат",
+        teacherEdu1: "<strong>Магистратура:</strong> Студентка 2-го курса УзГУМЯ по направлению английский язык.",
+        teacherEdu2: "<strong>Бакалавриат:</strong> УзГУМЯ — преподаватель английского языка и литературы.",
+        teacherEdu3: "<strong>Сертификаты:</strong> Сертификат уровня C1 и сертификат Multilevel (получен за 1 месяц self-study).",
+        teacherEdu4: "<strong>Стиль:</strong> Требовательный подход, индивидуальное внимание каждому ученику и простое объяснение сложных тем.",
+        priceEyebrow: "Цены и условия оплаты",
+        priceTitle: "Прозрачные условия и скидка 10%",
+        p1Label: "БЕСПЛАТНО",
+        p1Title: "Первый урок",
+        p1Desc: "Знакомство и определение уровня — первый урок полностью бесплатный.",
+        p2Title: "Скидка",
+        p2Desc: "На стоимость курсов действует скидка 10%.",
+        p3Label: "СО 2-ГО УРОКА",
+        p3Title: "Предоплата",
+        p3Desc: "Официальные занятия (начиная со 2-го урока) стартуют после предварительной оплаты.",
+        p4Title: "Узнать точную цену",
+        p4Desc: "Напишите @Educator_Zahro в Telegram (авто-бот скоро будет запущен).",
+        p4Btn: "Узнать цену",
+        faqEyebrow: "Частые вопросы",
+        faqTitle: "FAQ",
+        footerCopy: "© 2026 Zahro's English Academy — Захро Абдиалимова.",
+        modalEyebrow: "Запись на курс",
+        modalTitle: "Записаться и узнать стоимость",
+        modalDesc: "Быстрые ответы или готовое сообщение для @Educator_Zahro в Telegram.",
+        qaPriceBtn: "Цена и 10%",
+        qaGroupBtn: "Группа (макс. 3)",
+        qaPayBtn: "Оплата",
+        formNameLabel: "Ваше имя",
+        formLevelLabel: "Уровень / Курс",
+        formFormatLabel: "Формат",
+        copySuccess: "Сообщение скопировано! Отправьте его @Educator_Zahro в Telegram.",
+        formSubmit: "Скопировать и открыть Telegram",
+        quickAnswers: {
+          price: "Точные цены отправляются лично через @Educator_Zahro. Первый урок бесплатный, действует скидка 10%.",
+          group: "В группе максимум 3 ученика. Если 3 ученика не набираются, групповые занятия не проводятся.",
+          payment: "Оплата производится заранее, после чего со 2-го урока официально начинаются занятия."
+        },
+        faqs: [
+          { q: "Как проходит зачисление?", a: "Зачисление проводится на основе вступительного теста, чтобы подобрать точный уровень." },
+          { q: "Сколько человек в группе?", a: "Максимум 3 ученика. Если 3 человека не набираются, групповые уроки не запускаются." },
+          { q: "Сколько длятся Pre-Intermediate и Multilevel?", a: "Pre-Intermediate длится минимум 3 месяца. Подготовка к Multilevel — минимум 1 месяц, а итоговый уровень зависит от вашего General English." },
+          { q: "Когда производится оплата?", a: "Первый урок бесплатный. Официальные занятия (со 2-го урока) начинаются после предоплаты." },
+          { q: "Как проверяются домашние задания?", a: "Преподаватель требовательный: задания проверяются регулярно, а переход на новый уровень возможен только после полного освоения текущего." }
+        ]
+      },
+      en: {
+        brandTagline: "General English & Multilevel",
+        navCourses: "Courses",
+        navMethodology: "Advantages",
+        navTeacher: "Teacher",
+        navPricing: "Pricing",
+        navFaq: "FAQ",
+        navEnroll: "Enroll",
+        heroBadgeDiscount: "10% Discount",
+        heroBadgeFree: "Free 1st Lesson",
+        heroTitle: "Zahro's English Academy",
+        heroSubTitle: "General English, Grammar + Vocabulary & Multilevel",
+        heroDesc: "Structured, systematic online learning with zero chaotic or random topics. Flexible scheduling, a free 1st trial lesson, and a 10% discount.",
+        hlGroup: "Max 3 students",
+        hlDuration: "1–1.5 hr lessons",
+        hlFree: "Free 1st lesson",
+        hlDiscount: "10% discount",
+        heroCtaPrimary: "Enroll Now",
+        heroCtaSecondary: "View Courses",
+        sysEyebrow: "Systematic Approach",
+        sysTitle: "No random topics — clear structure and steady progress",
+        sysDesc: "Lessons follow a clear, organized curriculum plan — never chaotic or random topics. Students do not move to the next level until they have fully mastered the current one.",
+        sysCard1Title: "Demanding & High-Standard",
+        sysCard1Desc: "Homework is consistently required and checked to keep your progress accountable.",
+        sysCard2Title: "Simple & Clear Explanations",
+        sysCard2Desc: "Complex grammar rules are broken down clearly with practical, easy examples.",
+        coursesEyebrow: "Course Catalog",
+        coursesTitle: "Levels & Special Tracks",
+        coursesSubtitle: "Progression depends on each student's mastery. Admission is based on an entrance assessment.",
+        badgeExam: "Assessment",
+        btnSelect: "Select",
+        a1Duration: "Min. 2 mo",
+        a1Name: "Beginner",
+        a1Desc: "Alphabet, essential vocabulary, simple sentences, and your first speaking foundation.",
+        a2Duration: "Min. 2 mo",
+        a2Name: "Elementary",
+        a2Desc: "Everyday conversations, core tenses, and practical reading comprehension.",
+        b1Duration: "Min. 3 mo",
+        b1Name: "Pre-Intermediate",
+        b1Desc: "Solid grammar and fluent speaking practice. Minimum duration is 3 months.",
+        b2Duration: "Min. 2 mo",
+        b2Name: "Intermediate",
+        b2Desc: "Confident communication, richer vocabulary, and complex texts.",
+        gvBadge: "System Module",
+        gvTitle: "Grammar + Vocabulary",
+        gvDesc: "A structured system course designed to close grammar gaps and expand vocabulary logically.",
+        mlBadge: "Min. 1 mo",
+        mlTitle: "Multilevel Exam Prep",
+        mlDesc: "At least 1 month minimum of targeted prep. Your target score depends on your current General English level.",
+        rulesTitle: "Admission & Class Formats",
+        rule1: "Admission is via an entrance exam / assessment.",
+        rule2: "Formats: Individual (1-on-1) or Mini-Group (max 3 students; group classes do not run unless 3 students enroll).",
+        rule3: "Session length: 1 to 1.5 hours, with flexible scheduling by mutual agreement.",
+        advEyebrow: "Online Learning",
+        advTitle: "Advantages of Online Learning",
+        adv1Title: "Full Focus & Zero Distractions",
+        adv1Desc: "Concentrate completely on learning from your own comfortable space.",
+        adv2Title: "Saves Time & Money",
+        adv2Desc: "No commuting, no traffic, and no extra transport costs.",
+        adv3Title: "Flexible Schedule",
+        adv3Desc: "Arrange lesson times mutually to fit your daily routine.",
+        adv4Title: "Freedom to Speak & Ask Questions",
+        adv4Desc: "A relaxed space to ask questions freely and practice speaking without hesitation.",
+        adv5Title: "Accessible Anywhere",
+        adv5Desc: "Join lessons from home, office, or while traveling without missing progress.",
+        adv6Title: "Digital Materials in One Place",
+        adv6Desc: "Structured notes, homework guides, and resources remain organized for you.",
+        teacherBadge: "Academy Founder",
+        teacherRole: "English Teacher & Mentor",
+        statCert: "C1 Certificate",
+        statExp: "Years Online",
+        teacherEyebrow: "Education & Experience",
+        teacherHeading: "Academic foundation & results-focused methodology",
+        teacherEdu1: "<strong>Master's:</strong> 2nd-year Master's student in English at O'zDJTU (Uzbek State University of World Languages).",
+        teacherEdu2: "<strong>Bachelor's:</strong> English Language and Literature Teaching degree from O'zDJTU.",
+        teacherEdu3: "<strong>Certifications:</strong> C1 level English certificate and Multilevel certificate (earned with 1 month of self-study).",
+        teacherEdu4: "<strong>Style:</strong> High-standard & demanding approach, individual attention for every student, complex topics explained simply.",
+        priceEyebrow: "Pricing & Payment Policy",
+        priceTitle: "Clear terms & 10% discount",
+        p1Label: "FREE",
+        p1Title: "1st Lesson",
+        p1Desc: "Your first trial and level assessment lesson is completely free.",
+        p2Title: "Discount",
+        p2Desc: "A 10% discount is available on course fees.",
+        p3Label: "FROM 2ND LESSON",
+        p3Title: "Advance Payment",
+        p3Desc: "Advance payment is required before official lessons begin (starting officially from the 2nd lesson).",
+        p4Title: "Personalized Pricing",
+        p4Desc: "Message @Educator_Zahro on Telegram (auto-reply Telegram bot coming soon).",
+        p4Btn: "Ask Pricing",
+        faqEyebrow: "Common Questions",
+        faqTitle: "FAQ",
+        footerCopy: "© 2026 Zahro's English Academy — Zahro Abdialimova.",
+        modalEyebrow: "Enrollment",
+        modalTitle: "Enroll & Ask About Pricing",
+        modalDesc: "Quick answers or send a pre-filled inquiry to @Educator_Zahro on Telegram.",
+        qaPriceBtn: "Price & 10%",
+        qaGroupBtn: "Group (max 3)",
+        qaPayBtn: "Payment",
+        formNameLabel: "Your Name",
+        formLevelLabel: "Level / Course",
+        formFormatLabel: "Format",
+        copySuccess: "Message copied! Now send it to @Educator_Zahro on Telegram.",
+        formSubmit: "Copy & Open Telegram",
+        quickAnswers: {
+          price: "Exact pricing is shared personally via @Educator_Zahro. Your 1st lesson is free with a 10% discount.",
+          group: "Groups have a maximum of 3 students. Group classes do not start unless 3 students enroll.",
+          payment: "Advance payment is required before official lessons start from the 2nd lesson."
+        },
+        faqs: [
+          { q: "How does admission work?", a: "Admission is via an entrance assessment so you start at the right level." },
+          { q: "How many students are in a group?", a: "Maximum 3 students per group. Group classes do not run unless 3 students gather." },
+          { q: "How long are Pre-Intermediate and Multilevel?", a: "Pre-Intermediate is a minimum of 3 months. Multilevel prep is a minimum of 1 month, depending on your General English level." },
+          { q: "When is payment required?", a: "Your 1st lesson is free. Advance payment is required before official lessons begin from the 2nd lesson." },
+          { q: "How is homework handled?", a: "The teacher is high-standard and demanding: homework is consistently required and checked, and students master one level before moving up." }
+        ]
+      }
+    };
+
+    let currentLang = 'uz';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update active switcher styling
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      // Translate all elements with data-i18n
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          if (dict[key].includes('<strong')) {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      // Re-render FAQ in selected language
+      renderFaq(dict.faqs);
+
+      // Hide quick answer box on language change
+      document.getElementById('quickAnswerBox').classList.add('hidden');
+    }
+
+    function renderFaq(items) {
+      const container = document.getElementById('faqList');
+      container.innerHTML = '';
+      items.forEach((item, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'rounded-2xl bg-creamWarm border border-charcoal/15 overflow-hidden';
+        wrapper.innerHTML = `
+          <button
+            type="button"
+            aria-expanded="${index === 0 ? 'true' : 'false'}"
+            class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-sm sm:text-base text-charcoal hover:bg-roseDust/20 transition-colors"
+          >
+            <span>${item.q}</span>
+            <span class="text-terracotta text-lg leading-none shrink-0">${index === 0 ? '−' : '+'}</span>
+          </button>
+          <div class="${index === 0 ? 'block' : 'hidden'} px-5 pb-4 text-sm text-charcoal/80 leading-relaxed">
+            ${item.a}
+          </div>
+        `;
+        const btn = wrapper.querySelector('button');
+        const panel = wrapper.querySelector('div');
+        btn.addEventListener('click', () => {
+          const isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          btn.querySelector('span:last-child').textContent = isOpen ? '+' : '−';
+        });
+        container.appendChild(wrapper);
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Modal & Quick Q&A
+    const modal = document.getElementById('enrollModal');
+    const levelSelect = document.getElementById('studentLevel');
+    const formatSelect = document.getElementById('studentFormat');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const quickAnswerBox = document.getElementById('quickAnswerBox');
+
+    function openEnrollModal(level, format) {
+      if (level) {
+        const opt = Array.from(levelSelect.options).find(o => o.value === level);
+        if (opt) levelSelect.value = level;
+      }
+      if (format) {
+        const fOpt = Array.from(formatSelect.options).find(o => o.value === format);
+        if (fOpt) formatSelect.value = format;
+      }
+      copyFeedback.classList.add('hidden');
+      quickAnswerBox.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEnrollModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showQuickAnswer(type) {
+      quickAnswerBox.textContent = i18n[currentLang].quickAnswers[type];
+      quickAnswerBox.classList.remove('hidden');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeEnrollModal();
+    });
+
+    document.getElementById('enrollForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const level = levelSelect.value;
+      const format = formatSelect.value;
+
+      const templates = {
+        uz: `Assalomu alaykum, Zahro! Men ${name} — "${level}" kursi (${format}) bo‘yicha narx va 1-bepul dars haqida ma’lumot olmoqchiman.`,
+        ru: `Здравствуйте, Захро! Я ${name} — хочу узнать стоимость и записаться на бесплатный 1-й урок по курсу "${level}" (${format}).`,
+        en: `Hello Zahro! I'm ${name} — I would like to ask about pricing and the free 1st lesson for "${level}" (${format}).`
+      };
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = templates[currentLang];
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        copyFeedback.classList.remove('hidden');
+      } catch (err) {
+        // Fallback if clipboard unavailable
+      }
+
+      window.open('https://t.me/Educator_Zahro', '_blank', 'noopener,noreferrer');
+    });
+
+    // Initialize default language (Uzbek)
+    setLanguage('uz');
+  </script>
+</body>
+</html>
